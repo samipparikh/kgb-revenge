@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KGB Revenge - Texas Hold'em</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Menu Screen -->
+        <div id="menu-screen" class="screen active">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle">Texas Hold'em &mdash; "Pay that man his money."</p>
+            </div>
+            <div class="menu-options">
+                <button class="btn-primary" id="btn-single-player">Play vs AI</button>
+                <button class="btn-primary btn-online" id="btn-play-online">Play Online</button>
+                <button class="btn-secondary" id="btn-settings">Settings</button>
+                <button class="btn-secondary" id="btn-rules">How to Play</button>
+                <button class="btn-secondary btn-feedback" id="btn-feedback">Report a Bug</button>
+            </div>
+        </div>
+
+        <!-- Single Player Setup -->
+        <div id="sp-setup-screen" class="screen">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle">Single Player Setup</p>
+            </div>
+            <div class="menu-options">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="sp-name" placeholder="Player" maxlength="12">
+                </div>
+                <div class="form-group">
+                    <label>AI Opponents</label>
+                    <div class="player-count-selector">
+                        <button class="btn-count" id="sp-minus">&minus;</button>
+                        <span id="sp-ai-count">5</span>
+                        <button class="btn-count" id="sp-plus">+</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Starting Chips</label>
+                    <select id="sp-chips">
+                        <option value="500">$500</option>
+                        <option value="1000" selected>$1,000</option>
+                        <option value="2000">$2,000</option>
+                        <option value="5000">$5,000</option>
+                    </select>
+                </div>
+                <button class="btn-primary" id="btn-start-sp">Start Game</button>
+                <button class="btn-secondary" id="btn-back-sp">Back</button>
+            </div>
+        </div>
+
+        <!-- Online Screen -->
+        <div id="online-screen" class="screen">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle" id="online-mode-title">Online</p>
+            </div>
+            <div class="menu-options">
+                <div id="online-name-group">
+                    <input type="text" id="online-player-name" placeholder="Your Name" maxlength="12">
+                </div>
+                <button class="btn-primary" id="btn-create-room">Create Room</button>
+                <button class="btn-primary" id="btn-join-room">Join Room</button>
+                <div id="join-code-group" style="display:none;">
+                    <input type="text" id="join-code-input" placeholder="Room Code" maxlength="5" style="text-transform:uppercase;">
+                </div>
+                <button class="btn-primary" id="btn-confirm-join" style="display:none;">Join</button>
+                <div class="online-status" id="online-status"></div>
+                <button class="btn-secondary" id="btn-back-online">Back</button>
+            </div>
+        </div>
+
+        <!-- Online Lobby -->
+        <div id="lobby-screen" class="screen">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle">Room: <span id="lobby-room-code"></span></p>
+            </div>
+            <div class="lobby-players" id="lobby-players"></div>
+            <div class="menu-options">
+                <button class="btn-primary" id="btn-add-ai" style="display:none;">Add AI Player</button>
+                <button class="btn-primary" id="btn-start-online" style="display:none;">Start Game</button>
+                <button class="btn-secondary" id="btn-leave-room">Leave Room</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <span class="phase-badge" id="game-phase">PREFLOP</span>
+                    <span class="pot-display" id="game-pot">Pot: $0</span>
+                </div>
+                <button class="btn-sm btn-leave" id="btn-leave-game">Leave</button>
+            </div>
+
+            <div class="table-area">
+                <div class="opponents-row" id="opponents-row"></div>
+                <div class="poker-table">
+                    <div class="community-cards" id="community-cards"></div>
+                </div>
+            </div>
+
+            <div class="my-section">
+                <div class="my-info">
+                    <span id="my-name">Player</span>
+                    <span id="my-chips">$1000</span>
+                </div>
+                <div class="my-hand" id="my-hand"></div>
+                <div class="actions-bar" id="actions-bar"></div>
+            </div>
+
+            <!-- Results Overlay -->
+            <div class="results-overlay" id="results-overlay">
+                <div id="results-content"></div>
+                <button class="btn-primary" id="btn-next-hand" style="display:none;">Next Hand</button>
+            </div>
+
+            <!-- Action History -->
+            <div class="history-panel" id="history-panel">
+                <h4>Actions</h4>
+                <div id="history-list"></div>
+            </div>
+        </div>
+
+        <!-- Rules Screen -->
+        <div id="rules-screen" class="screen">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle">How to Play</p>
+            </div>
+            <div class="rules-content">
+                <h3>Overview</h3>
+                <p>Texas Hold'em is the most popular poker variant in the world. Each player gets 2 hole cards, and 5 community cards are dealt face up. Make the best 5-card hand using any combination.</p>
+
+                <h3>Dealing</h3>
+                <p>Each player receives <strong>2 hole cards</strong> face down. Five community cards are dealt across the flop (3), turn (1), and river (1).</p>
+
+                <h3>Key Rule</h3>
+                <p>You can use any combination of your 2 hole cards and the 5 community cards to make the best 5-card poker hand.</p>
+
+                <h3>Betting Rounds</h3>
+                <ul>
+                    <li><strong>Preflop:</strong> After hole cards are dealt</li>
+                    <li><strong>Flop:</strong> After 3 community cards</li>
+                    <li><strong>Turn:</strong> After 4th community card</li>
+                    <li><strong>River:</strong> After 5th community card</li>
+                </ul>
+
+                <h3>Hand Rankings (Best to Worst)</h3>
+                <ol>
+                    <li>Royal Flush (A-K-Q-J-T suited)</li>
+                    <li>Straight Flush</li>
+                    <li>Four of a Kind</li>
+                    <li>Full House</li>
+                    <li>Flush</li>
+                    <li>Straight</li>
+                    <li>Three of a Kind</li>
+                    <li>Two Pair</li>
+                    <li>One Pair</li>
+                    <li>High Card</li>
+                </ol>
+
+                <h3>Actions</h3>
+                <ul>
+                    <li><strong>Fold:</strong> Give up your hand</li>
+                    <li><strong>Check:</strong> Pass (only if no bet to you)</li>
+                    <li><strong>Call:</strong> Match the current bet</li>
+                    <li><strong>Raise:</strong> Increase the bet</li>
+                    <li><strong>All-In:</strong> Bet all your chips</li>
+                </ul>
+            </div>
+            <div class="menu-options">
+                <button class="btn-secondary" id="btn-back-rules">Back</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle">Settings</p>
+            </div>
+            <div class="rules-content">
+                <div class="setting-row">
+                    <span class="setting-label">Small Blind</span>
+                    <div class="player-count-selector">
+                        <button class="btn-count" id="setting-sb-minus">&minus;</button>
+                        <span id="setting-sb">10</span>
+                        <button class="btn-count" id="setting-sb-plus">+</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">Big Blind</span>
+                    <div class="player-count-selector">
+                        <button class="btn-count" id="setting-bb-minus">&minus;</button>
+                        <span id="setting-bb">20</span>
+                        <button class="btn-count" id="setting-bb-plus">+</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">Starting Chips</span>
+                    <div class="player-count-selector">
+                        <button class="btn-count" id="setting-chips-minus">&minus;</button>
+                        <span id="setting-chips">1000</span>
+                        <button class="btn-count" id="setting-chips-plus">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-options">
+                <button class="btn-secondary" id="btn-back-settings">Back</button>
+            </div>
+        </div>
+
+        <!-- Feedback Screen -->
+        <div id="feedback-screen" class="screen">
+            <div class="title-container">
+                <h1>KGB<span class="accent">REVENGE</span></h1>
+                <p class="subtitle">Report a Bug</p>
+            </div>
+            <div class="rules-content">
+                <div class="feedback-form">
+                    <label class="feedback-label">What happened?</label>
+                    <textarea id="feedback-description" placeholder="Describe the bug..." rows="4"></textarea>
+                    <label class="feedback-label">Steps to reproduce</label>
+                    <textarea id="feedback-steps" placeholder="1. Go to...&#10;2. Click on...&#10;3. See error..." rows="3"></textarea>
+                    <label class="feedback-label">Category</label>
+                    <select id="feedback-category">
+                        <option value="gameplay">Gameplay</option>
+                        <option value="online">Online Multiplayer</option>
+                        <option value="ui">UI / Display</option>
+                        <option value="ai">AI Behavior</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <button class="btn-primary" id="btn-submit-feedback">Submit Bug Report</button>
+                    <button class="btn-secondary" id="btn-back-feedback">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align:center;padding:20px;margin-top:40px;border-top:1px solid #333;">
+        <a href="https://samipparikh.github.io/game-hub/" style="color:#aaa;text-decoration:none;font-size:0.9em;">&larr; Return to Game Hub</a>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="ai.js"></script>
+    <script src="online.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
