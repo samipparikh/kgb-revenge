@@ -1,4 +1,4 @@
-const AI_NAMES = ['Teddy', 'Grama', 'Worm', 'KGB', 'Petra', 'Nikolai', 'Knish', 'Malkovich'];
+const AI_NAMES = ['KGB', 'Knish', 'Worm', 'Fake Versace', 'MikeMcD', 'Grama', 'Petra', 'Nikolai'];
 const AI_STYLES = {
   tight: { foldThreshold: 0.45, raiseThreshold: 0.75, bluffFreq: 0.05 },
   loose: { foldThreshold: 0.2, raiseThreshold: 0.6, bluffFreq: 0.15 },
